@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { languages, langs, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  // Path of the same page in each language; missing languages fall back to that language's home.
+  alternates?: Partial<Record<Lang, string>>;
+  ogType?: 'website' | 'article';
+}
+const { lang, title, description, alternates = {}, ogType = 'website' } = Astro.props;
+const s = t(lang);
+const pageTitle = title ? `${title} | ${s.siteTitle}` : s.siteTitle;
+const desc = description ?? s.siteDescription;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const other = langs.find((l) => l !== lang)!;
+const otherHref = alternates[other] ?? `/${other}/`;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {langs.filter((l) => alternates[l]).map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(alternates[l]!, site).href} />
+    ))}
+    {alternates.ko && <link rel="alternate" hreflang="x-default" href={new URL(alternates.ko, site).href} />}
+    <link rel="alternate" type="application/rss+xml" title={s.siteTitle} href={`/${lang}/rss.xml`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title ?? s.siteTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={`/${lang}/`}>{s.siteTitle}</a>
+        <nav>
+          <a href={`/${lang}/`} aria-current={path === `/${lang}/` ? 'page' : undefined}>{s.posts}</a>
+          <a href={`/${lang}/about/`} aria-current={path === `/${lang}/about/` ? 'page' : undefined}>{s.about}</a>
+          <a class="lang-switch" href={otherHref} hreflang={other} lang={other}>{languages[other]}</a>
+        </nav>
+      </div>
+    </header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Junghwan Kim</span>
+        <span><a href="https://github.com/go-ranii">GitHub</a> · <a href={`/${lang}/rss.xml`}>{s.rss}</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

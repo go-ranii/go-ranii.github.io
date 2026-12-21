@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, t, formatDate, type Lang } from '../../i18n/ui';
+import { getPosts, urlOf } from '../../i18n/posts';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const posts = await getPosts(lang);
+---
+<Base lang={lang} alternates={{ ko: '/ko/', en: '/en/' }}>
+  <h1>{s.siteTitle}</h1>
+  <p class="meta">{s.siteDescription}</p>
+  <ul class="post-list">
+    {posts.map((p) => (
+      <li>
+        <a class="title" href={urlOf(p)}>{p.data.title}</a>
+        <p>{p.data.description}</p>
+        <span class="meta">{formatDate(p.data.date, lang)}</span>
+        <div class="tags">{p.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      </li>
+    ))}
+  </ul>
+</Base>

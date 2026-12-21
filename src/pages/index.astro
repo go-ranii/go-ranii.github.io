@@ -1,0 +1,19 @@
+---
+// Root: send visitors to their language. Korean is the default.
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>김정환 개발 블로그 · Junghwan Kim Dev Notes</title>
+    <link rel="alternate" hreflang="ko" href="https://go-ranii.github.io/ko/" />
+    <link rel="alternate" hreflang="en" href="https://go-ranii.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://go-ranii.github.io/ko/" />
+    <meta http-equiv="refresh" content="0; url=/ko/" />
+    <script is:inline>
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
+      location.replace(/^ko\b/i.test(l) ? '/ko/' : '/en/');
+    </script>
+  </head>
+  <body><a href="/ko/">한국어</a> · <a href="/en/">English</a></body>
+</html>
