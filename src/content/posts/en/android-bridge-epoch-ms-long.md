@@ -1,7 +1,7 @@
 ---
 title: "Why an Android widget kept getting a start time of 0: reading numbers across a web bridge"
 description: "A Capacitor app's Android home widget reset to 'not recording' every time the app opened. The cause: a JSON integer larger than Integer.MAX_VALUE becomes a Long."
-date: 2026-12-23
+date: 2026-12-24
 lang: en
 translationKey: android-bridge-epoch-ms-long
 tags: ["StayLog", "Capacitor", "Android", "Widgets"]

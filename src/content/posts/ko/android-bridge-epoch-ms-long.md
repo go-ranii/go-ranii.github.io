@@ -1,7 +1,7 @@
 ---
 title: "epoch ms가 0이 되던 Android 위젯: 웹 브리지에서 숫자를 읽을 때 생긴 일"
 description: "Capacitor 앱의 Android 홈 위젯이 앱을 열 때마다 '기록 중이 아니에요'로 바뀌던 문제. 원인은 JSON 정수가 Integer 범위를 넘으면 Long이 된다는 사실이었습니다."
-date: 2026-12-23
+date: 2026-12-24
 lang: ko
 translationKey: android-bridge-epoch-ms-long
 tags: ["StayLog", "Capacitor", "Android", "위젯"]
